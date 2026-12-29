@@ -72,9 +72,9 @@ Faceplate::Faceplate (OptoBoxProcessor& p) : processor (p)
     timing = std::make_unique<hw::Selector> (param ("timing"), std::vector<float> { degrees (-45.0f), 0.0f, degrees (45.0f) });
     bus = std::make_unique<hw::Selector> (param ("scbus"), std::vector<float> { degrees (-35.0f), degrees (35.0f) });
 
-    placeSelector (*meter, kMeter, { "input", "GR", "output" }, 44.0f);
-    placeSelector (*timing, kTiming, { "fixed", "fix./man.", "manual" }, 46.0f);
-    placeSelector (*bus, kBus, { "int.", "ext." }, 44.0f);
+    placeSelector (*meter, kMeter, { "Input", "GR", "Output" }, 44.0f);
+    placeSelector (*timing, kTiming, { "Fixed", "Fix / man", "Manual" }, 46.0f);
+    placeSelector (*bus, kBus, { "Int", "Ext" }, 44.0f);
 
     lamp = std::make_unique<hw::Lamp> (param ("bypass"));
     addAndMakeVisible (*lamp);
@@ -85,22 +85,22 @@ Faceplate::Faceplate (OptoBoxProcessor& p) : processor (p)
 
     const auto brandWidth = widthOf (fontFor (brand, kBrandSize), "ONIRIQUE");
     addText ("ONIRIQUE", { 24.0f, 116.0f }, kBrandSize, brand, Justification::centredLeft);
-    addText ("COMPRESSOR", { 25.0f, 145.0f }, 10.5f, caps, Justification::centredLeft);
-    addText ("OB 1", { 24.0f + brandWidth, 145.0f }, 10.5f, caps, Justification::centredRight);
-    addText ("OPTOBOX", { 25.0f, 166.0f }, 10.5f, caps, Justification::centredLeft);
-    addText ("MK I  /  II", { 24.0f + brandWidth, 166.0f }, 10.5f, caps, Justification::centredRight);
+    addText ("COMPRESSOR", { 25.0f, 145.0f }, 11.5f, caps, Justification::centredLeft);
+    addText ("OB 1", { 24.0f + brandWidth, 145.0f }, 11.5f, caps, Justification::centredRight);
+    addText ("OPTOBOX", { 25.0f, 166.0f }, 11.5f, caps, Justification::centredLeft);
+    addText ("MK I / II", { 24.0f + brandWidth, 166.0f }, 11.5f, caps, Justification::centredRight);
 
-    addText ("OUTPUT", { kOutput.x, 131.0f }, 11.0f, caps);
-    addText ("VOLUME", { kOutput.x, 143.0f }, 11.0f, caps);
-    addText ("RATIO", { kRatio.x, 135.0f }, 11.0f, caps);
-    addText ("THRESHOLD", { kThreshold.x, 135.0f }, 11.0f, caps);
-    addText ("METER", { kMeter.x, 135.0f }, 11.0f, caps);
-    addText ("ATTACK", { kAttack.x, 279.0f }, 11.0f, caps);
-    addText ("RELEASE", { kRelease.x, 279.0f }, 11.0f, caps);
-    addText ("attack/release", { kTiming.x, 271.0f }, 10.5f, lower);
-    addText ("SELECT", { kTiming.x, 283.0f }, 11.0f, caps);
-    addText ("sidechain", { kBus.x, 271.0f }, 10.5f, lower);
-    addText ("BUS SELECT", { kBus.x, 283.0f }, 11.0f, caps);
+    addText ("OUTPUT", { kOutput.x, 130.0f }, 12.6f, caps);
+    addText ("VOLUME", { kOutput.x, 143.0f }, 12.6f, caps);
+    addText ("RATIO", { kRatio.x, 135.0f }, 12.6f, caps);
+    addText ("THRESHOLD", { kThreshold.x, 135.0f }, 12.6f, caps);
+    addText ("METER", { kMeter.x, 135.0f }, 12.6f, caps);
+    addText ("ATTACK", { kAttack.x, 279.0f }, 12.6f, caps);
+    addText ("RELEASE", { kRelease.x, 279.0f }, 12.6f, caps);
+    addText ("ATTACK / RELEASE", { kTiming.x, 269.5f }, 12.6f, caps);
+    addText ("SELECT", { kTiming.x, 283.5f }, 12.6f, caps);
+    addText ("SIDECHAIN", { kBus.x, 269.5f }, 12.6f, caps);
+    addText ("BUS SELECT", { kBus.x, 283.5f }, 12.6f, caps);
 
     markKnob ("output", kOutput, output.radius,
               { { obx::kOutputOffDb, "off" }, { -10.0f, "-10" }, { 0.0f, "0" }, { 10.0f, "+10" }, { 20.0f, "+20" }, { 30.0f, "+30" } });
@@ -120,26 +120,26 @@ Faceplate::Faceplate (OptoBoxProcessor& p) : processor (p)
         toggle->setBounds (Rectangle<int> (44, 44).withCentre (at.toInt()));
     }
 
-    addSpot ("vintage", { kGeneration.x - 33.0f, kGeneration.y - 6.0f }, 10.0f, generation.get(), 0);
-    addSpot ("mk I", { kGeneration.x - 33.0f, kGeneration.y + 6.0f }, 10.0f, generation.get(), 0);
-    addSpot ("modern", { kGeneration.x + 33.0f, kGeneration.y - 6.0f }, 10.0f, generation.get(), 1);
-    addSpot ("mk II", { kGeneration.x + 33.0f, kGeneration.y + 6.0f }, 10.0f, generation.get(), 1);
-    addText ("OB 1", { kGeneration.x, 383.0f }, 11.0f, caps);
-    addText ("GENERATION", { kGeneration.x, 395.0f }, 11.0f, caps);
+    addSpot ("Vintage", { kGeneration.x - 33.0f, kGeneration.y - 6.5f }, 11.8f, generation.get(), 0);
+    addSpot ("mk I", { kGeneration.x - 33.0f, kGeneration.y + 6.5f }, 11.8f, generation.get(), 0);
+    addSpot ("Modern", { kGeneration.x + 33.0f, kGeneration.y - 6.5f }, 11.8f, generation.get(), 1);
+    addSpot ("mk II", { kGeneration.x + 33.0f, kGeneration.y + 6.5f }, 11.8f, generation.get(), 1);
+    addText ("OB 1", { kGeneration.x, 382.0f }, 12.6f, caps);
+    addText ("GENERATION", { kGeneration.x, 396.0f }, 12.6f, caps);
 
-    addSpot ("off", { kLowCut.x - 33.0f, kLowCut.y }, 10.0f, lowCut.get(), 0);
-    addSpot ("80 Hz", { kLowCut.x, kLowCut.y - 21.0f }, 10.0f, lowCut.get(), 1);
-    addSpot ("220", { kLowCut.x + 33.0f, kLowCut.y }, 10.0f, lowCut.get(), 2);
-    addText ("sidechain", { kLowCut.x, 383.0f }, 10.5f, lower);
-    addText ("LOW CUT", { kLowCut.x, 395.0f }, 11.0f, caps);
+    addSpot ("Off", { kLowCut.x - 28.0f, kLowCut.y }, 11.8f, lowCut.get(), 0);
+    addSpot ("80 Hz", { kLowCut.x, kLowCut.y - 21.0f }, 11.8f, lowCut.get(), 1);
+    addSpot ("220 Hz", { kLowCut.x + 24.0f, kLowCut.y }, 11.8f, lowCut.get(), 2);
+    addText ("SIDECHAIN", { kLowCut.x, 382.0f }, 12.6f, caps);
+    addText ("LOW CUT", { kLowCut.x, 396.0f }, 12.6f, caps);
 
     placeKnob (parallel, "parallel", kParallel);
     markKnob ("parallel", kParallel, parallel.radius, { { 0.0f, "dry" }, { 100.0f, "wet" } });
-    addText ("PARALLEL COMP.", { kParallel.x, 394.0f }, 11.0f, caps);
+    addText ("PARALLEL COMP.", { kParallel.x, 394.0f }, 12.6f, caps);
 
     addText ("ONIRIQUE", { 1010.0f, 344.0f }, 14.0f, brand);
-    addText ("MIX UNIT   MU-1", { 1010.0f, 362.0f }, 8.5f, caps);
-    addText (utf8 ("OPTOBOX   \xc2\xb7   OB 1"), { 1010.0f, 374.0f }, 8.5f, caps);
+    addText ("MIX UNIT  MU-1", { 1010.0f, 362.0f }, 11.0f, caps);
+    addText ("OPTOBOX  OB 1", { 1010.0f, 375.0f }, 11.0f, caps);
 
     screws = { { { 22.0f, 33.0f }, 0.4f }, { { 22.0f, 254.0f }, 1.9f }, { { 1078.0f, 33.0f }, 2.6f },
                { { 1078.0f, 254.0f }, 0.9f }, { { 22.0f, 328.0f }, 1.2f }, { { 1078.0f, 328.0f }, 2.2f } };
@@ -220,15 +220,15 @@ void Faceplate::markKnob (const char* id, Point<float> centre, float radius,
         const auto flank = std::abs (angle) > degrees (60.0f);
         const auto justification = ! flank ? Justification::centred
                                  : angle < 0.0f ? Justification::centredRight : Justification::centredLeft;
-        auto at = onCircle (centre, radius + (flank ? 14.0f : 20.0f), angle);
+        auto at = onCircle (centre, radius + (flank ? 15.5f : 21.0f), angle);
 
         if (flank)
             at.y += 1.0f;
 
-        addText (text, at, 10.0f, lower, justification);
+        addText (text, at, 11.6f, lower, justification);
 
         Spot spot;
-        spot.area = boxFor (text, fontFor (lower, 10.0f), at, justification).expanded (3.0f, 2.0f);
+        spot.area = boxFor (text, fontFor (lower, 11.6f), at, justification).expanded (3.0f, 2.0f);
         spot.knob = parameter;
         spot.value = value;
         spots.push_back (spot);
@@ -251,8 +251,8 @@ void Faceplate::placeSelector (hw::Selector& selector, Point<float> centre, std:
 
         for (int line = 0; line < lines.size(); ++line)
         {
-            const auto y = at.y - 10.5f * (float) (lines.size() - 1 - line);
-            addSpot (lines[line], { at.x, y }, 10.0f, &selector, i);
+            const auto y = at.y - 12.0f * (float) (lines.size() - 1 - line);
+            addSpot (lines[line], { at.x, y }, 11.8f, &selector, i);
         }
 
         ++i;
